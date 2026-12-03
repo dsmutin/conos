@@ -1,5 +1,8 @@
 ## [Unreleased]
 
+### Added
+- Add a prepared-data RNA velocity validation and Markov fate MVP with clone-held-out evaluation, negative controls, and a documented failed time calibration.
+
 ### Fixed
 - Read Seurat v5 split assay layers on a local copy and preserve named metadata clusters.
 - Accept two-element SNN quantile settings on current R and matrix embeddings in plotGraph().

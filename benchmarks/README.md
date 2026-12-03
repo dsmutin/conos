@@ -1,5 +1,8 @@
 # Reproducible Conos development pilot
 
+For the separate prepared-data RNA velocity and Markov fate experiment, see
+[rna-velocity/REPORT.md](rna-velocity/REPORT.md) and its reproduction instructions.
+
 Run commands from the repository root. This is the existing GPL-3 R/C++ package; the `/start-dev` workflow is adapted to native R tests rather than replacing it with a Python scaffold. `DESCRIPTION` remains the version source. Public documentation is in English. Pushes are permitted only on the fork's separate development branch.
 
 ## Installation and execution

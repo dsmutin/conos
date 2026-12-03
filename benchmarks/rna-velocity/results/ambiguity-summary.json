@@ -1,0 +1,9 @@
+{
+  "n_ambiguous": 71,
+  "n_undifferentiated": 795,
+  "day_counts": {
+    "4.0": 67,
+    "2.0": 4
+  },
+  "warning": "Entropy indicates model ambiguity; pure-clone release cannot validate a true bifurcation."
+}

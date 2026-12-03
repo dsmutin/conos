@@ -1,0 +1,34 @@
+{
+  "analytic_three_state_chain": {
+    "probabilities": [
+      0.75,
+      0.25
+    ],
+    "expected_steps": 1.25,
+    "conditional_steps": [
+      1.25,
+      1.25
+    ],
+    "checked": true
+  },
+  "velocity": {
+    "conditional_time_identity_max_error": 1.2079226507921703e-13,
+    "finite_step_hitting_monotone": true,
+    "probabilities_bounded": true
+  },
+  "diffusion": {
+    "conditional_time_identity_max_error": 1.8474111129762605e-13,
+    "finite_step_hitting_monotone": true,
+    "probabilities_bounded": true
+  },
+  "reversed": {
+    "conditional_time_identity_max_error": 1.7053025658242404e-13,
+    "finite_step_hitting_monotone": true,
+    "probabilities_bounded": true
+  },
+  "split": {
+    "no_clone_overlap": true,
+    "terminal_cells_training_only": true,
+    "real_cells": 2315
+  }
+}

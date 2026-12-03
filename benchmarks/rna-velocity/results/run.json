@@ -1,0 +1,26 @@
+{
+  "seed": 20261203,
+  "wall_seconds": 79.63726149895228,
+  "n_cells": 2315,
+  "versions": {
+    "scvelo": "0.3.4",
+    "scanpy": "1.12.2",
+    "anndata": "0.13.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.1",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2"
+  },
+  "parameters": {
+    "shared_counts": 20,
+    "hvg": 2000,
+    "pcs": 30,
+    "neighbors": [
+      30,
+      15,
+      50
+    ],
+    "velocity_weight": 0.8,
+    "temperature": 0.1
+  }
+}
