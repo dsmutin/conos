@@ -12,3 +12,14 @@ docker
 CONTRIBUTING.md
 data-raw
 ^\.circleci$
+^agents$
+^AGENTS\.md$
+^todo\.md$
+^benchmarks$
+^environment\.yml$
+^\.github$
+
+^\.cursor$
+^\.Rlib$
+
+^wiki$

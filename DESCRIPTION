@@ -55,6 +55,7 @@ Suggests:
     rmarkdown,
     rmumps,
     Seurat,
+    SeuratObject,
     shinycssloaders,
     SummarizedExperiment, 
     testthat, 

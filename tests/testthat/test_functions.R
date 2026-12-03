@@ -29,19 +29,19 @@ suppressWarnings(con$embedGraph(alpha=0.001, sgd_batched=1e8))
 
 test_that("check Conos object, output of Leiden clustering", {
 	expect_equal(length(con$clusters$leiden$groups), 59)
-	expect_equal(length(con$clusters$leiden$result), 6)
+	expect_equal(length(igraph::membership(con$clusters$leiden$result)), 59)
 })
 
 
 ## warnings due to small panel
 suppressWarnings(con$buildGraph(ncomps=25))
-suppressWarnings(con$findCommunities(method = igraph::walktrap.community, steps=7))
+suppressWarnings(con$findCommunities(method = igraph::cluster_walktrap, steps=7))
 suppressWarnings(con$embedGraph(alpha=0.001, sgd_batched=1e8))
 
 
 test_that("check Conos object, output of igraph walktrap clustering", {
 	expect_equal(length(con$clusters$walktrap$groups), 59)
-	expect_equal(length(con$clusters$walktrap$result), 2)
+	expect_equal(length(igraph::membership(con$clusters$walktrap$result)), 59)
 })
 
 

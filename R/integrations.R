@@ -33,6 +33,33 @@ checkSeuratV3 <- function() {
 }
 
 #' @keywords internal
+seuratAssayData <- function(sample, slot) {
+  checkSeuratV3()
+  if (utils::packageVersion("SeuratObject") < "5.0.0") {
+    return(Seurat::GetAssayData(object=sample, slot=slot))
+  }
+  assay <- sample[[Seurat::DefaultAssay(sample)]]
+  if (!inherits(assay, "Assay5")) {
+    return(Seurat::GetAssayData(object=sample, layer=slot))
+  }
+  pattern <- paste0("^", gsub(".", "\\.", slot, fixed=TRUE), "($|\\.)")
+  layers <- SeuratObject::Layers(assay, search=pattern)
+  if (length(layers) == 0L) return(Matrix::Matrix(0, nrow=0, ncol=0, sparse=TRUE))
+  if (length(layers) > 1L) {
+    # Join only on a local assay copy; a sample can contain split v5 layers.
+    assay <- SeuratObject::JoinLayers(assay, layers=pattern, new=slot)
+    layer <- slot
+  } else {
+    layer <- layers[[1]]
+  }
+  dat <- SeuratObject::LayerData(assay, layer=layer)
+  if (!all(colnames(sample) %in% colnames(dat))) {
+    stop("The active Seurat assay layer does not cover all sample cells; subset the object to its assay cells first")
+  }
+  return(dat[, colnames(sample), drop=FALSE])
+}
+
+#' @keywords internal
 seuratProcV2 <- function(count.matrix, vars.to.regress=NULL, verbose=TRUE, do.par=TRUE, n.pcs=100, cluster=TRUE, tsne=TRUE, umap=FALSE) {
   if (!requireNamespace("Seurat", quietly = TRUE)) {
     stop("Package \"Seurat\" is needed for this function to work. Please install it, as described here: <https://satijalab.org/seurat/articles/install.html>.", call. = FALSE)

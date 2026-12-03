@@ -1,0 +1,16 @@
+found 0 out of 1 cached PCA space pairs ...
+running 1 additional PCA space pairs
+. done
+local pairs
+.
+.
+ done
+
+inter-sample links using mNN
+Original SNN: 'length = 2' in coercion to 'logical(1)'
+Warning messages:
+1: In commonOverdispersedGenes(r.n, n.odgenes, verbose = verbose) :
+  samples MantonBM1_HiSeq_1 and MantonBM2_HiSeq_1 do not share enough common genes!
+2: In FUN(X[[i]], ...) :
+  specified ncomps (25) is greater than the cached version (24)
+Original embedding: the condition has length > 1

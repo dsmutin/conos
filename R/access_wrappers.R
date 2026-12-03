@@ -168,11 +168,11 @@ setMethod("getCountMatrix", signature("seurat"), function(sample, transposed=FAL
 #' @rdname getCountMatrix
 setMethod('getCountMatrix', signature('Seurat'), function(sample, transposed=FALSE) {
     checkSeuratV3()
-    dat <- Seurat::GetAssayData(object = sample, slot = 'scale.data')
+    dat <- seuratAssayData(sample, 'scale.data')
     dims <- dim(x = dat)
     dat.na <- all(dims == 1) && all(is.na(x = dat))
     if (all(dims == 0) || dat.na) {
-      dat <- Seurat::GetAssayData(object = sample, slot = 'data')
+      dat <- seuratAssayData(sample, 'data')
     }
 
     if (transposed)
@@ -218,13 +218,9 @@ getGeneExpression.default <- function(sample, gene) {
 #' @rdname getGeneExpression
 setMethod("getGeneExpression", signature("Seurat"), function(sample, gene) {
   checkSeuratV3()
-  ## https://satijalab.org/seurat/essential_commands.html
-  if (gene %in% rownames(Seurat::GetAssayData(object = sample))){
-    ## rownames(data) are gene names
-    return(Seurat::GetAssayData(object = sample)[gene, ])
-  }
-
-  return(stats::setNames(rep(NA, ncol(Seurat::GetAssayData(object = sample))), colnames(Seurat::GetAssayData(object = sample)))) 
+  dat <- seuratAssayData(sample, 'data')
+  if (gene %in% rownames(dat)) return(dat[gene, ])
+  return(stats::setNames(rep(NA, ncol(dat)), colnames(dat)))
 })
 
 #' @rdname getGeneExpression
@@ -271,13 +267,13 @@ setMethod(
   signature = signature('Seurat'),
   definition = function(sample, transposed=FALSE) {
     checkSeuratV3()
-    rd <- Seurat::GetAssayData(object = sample, slot = 'counts')
+    rd <- seuratAssayData(sample, 'counts')
     # Raw data can be empty in Seurat v3
     # If it is, use data instead
     dims <- dim(x = rd)
     rd.na <- all(dims == 1) && all(is.na(x = rd))
     if (all(dims == 0) || rd.na) {
-      rd <- Seurat::GetAssayData(object = sample, slot = 'data')
+      rd <- seuratAssayData(sample, 'data')
     }
     mi <- match(x = colnames(x = sample), table = colnames(x = rd))
     rd <- rd[, mi, drop = FALSE]
@@ -363,7 +359,8 @@ setMethod(
     idents <- if (is.null(x = type)) {
       Seurat::Idents(object = sample)
     } else {
-      ids <- sample[[type]]
+      ids <- sample[[type]][, 1]
+      names(ids) <- colnames(sample)
       if (!is.factor(x = ids)) {
         ids <- factor(x = ids)
       }

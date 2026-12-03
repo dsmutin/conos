@@ -4,3 +4,11 @@
 .Ruserdata
 conos*.tar.gz
 conos*Rcheck
+*.o
+*.so
+benchmarks/cache/
+benchmarks/output/
+
+.Rlib
+
+__pycache__/

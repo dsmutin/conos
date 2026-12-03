@@ -141,8 +141,8 @@ Conos <- R6::R6Class("Conos", lock_objects=FALSE,
     #' @param decoy.threshold integer Minimal number of cells of a given cell type that should exist in a given sample (according to base.groups) to avoid addition of decoy cells to that sample for the purposes of alignment (default=1)
     #' @param n.decoys integer Number of decoy cells that should be added to a sample that had less than decoy.threshold cells of a given cell type (default=k*2)
     #' @param score.component.variance boolean Whether to score the amount of total variance explained by different components (default=FALSE as it takes extra time to calculate)
-    #' @param snn boolean Whether to transform the joint graph by computing a shared nearest neighborhood graph (analogous to Seurat 3), further weighting the edges between two matched cells based on the similarity (measured by Jaccard coefficient) of all of their predicted neighbors (across all of the samples) (default: FALSE)
-    #' @param snn.quantile numeric Specifies how the shared neighborhood graph transformation will determine final edge weights. If snn.quantile=NULL, the edge weight will be simply equal to the Jaccard coefficient of the neighborhoods. If snn.quantile is a vector of two numeric values (p1, p2), they will be treated as quantile probabilities, and quantile values (q1,q2) on the set of all Jaccard coefficients (for all edges) will be determiend. The edge weights will then be reset, so that edges with Jaccard coefficients below or equal to q1 will be set to 0, and those with coefficients >=q2 will be set to 1. The rest of the weights will be mapped uniformly from [q1,q2]->[0,1] range. If a single numeric value is supplied, it will be treated as a symmetric quantile probability (i.e. snn.quantile=0.8 is equivalent to specifying snn.quantile=c(1-0.8,0.8)). (default: 0.9)
+    #' @param snn boolean Whether to transform the joint graph by computing a shared nearest neighborhood graph (analogous to Seurat 3), further weighting the edges between two matched cells based on the similarity (measured by intersection size divided by the smaller neighborhood size) of all of their predicted neighbors (across all of the samples) (default: FALSE)
+    #' @param snn.quantile numeric Specifies how the shared neighborhood graph transformation will determine final edge weights. If snn.quantile=NULL, the edge weight multiplier will be the overlap coefficient of the neighborhoods (historically called Jaccard here). If snn.quantile is a vector of two numeric values (p1, p2), they will be treated as quantile probabilities, and quantile values (q1,q2) on the set of all Jaccard coefficients (for all edges) will be determiend. The edge weights will then be reset, so that edges with Jaccard coefficients below or equal to q1 will be set to 0, and those with coefficients >=q2 will be set to 1. The rest of the weights will be mapped uniformly from [q1,q2]->[0,1] range. If a single numeric value is supplied, it will be treated as a symmetric quantile probability (i.e. snn.quantile=0.8 is equivalent to specifying snn.quantile=c(1-0.8,0.8)). (default: 0.9)
     #' @param min.snn.jaccard numeric Minimum Jaccard coefficient required for a shared neighborhood graph edge (default: 0). The edges with Jaccard coefficients below this threshold will be removed (i.e. weight set to 0)
     #' @param min.snn.weight numeric Shared nearest neighbor procedure will adjust the weights of the edges, and even eliminate some of the edges (by setting their weight to zero). The min.snn.weight parameter allows to set a minimal adjusted edge weight, so that the edge weight is never reduced beyond this level (and hence never deleted) (default: 0 - no adjustments)
     #' @param snn.k.self integer Size of the within-sample neighorhood to be used in shared nearest neighbor calculations (default=k.self)
@@ -177,13 +177,17 @@ Conos <- R6::R6Class("Conos", lock_objects=FALSE,
         stop(paste0("only the following distance metrics are currently supported: ['",paste(supported.metrics,collapse="' '"),"']"))
       }
 
-      if (!is.null(snn.quantile) && !is.na(snn.quantile)) {
-        if(length(snn.quantile)==1)  {
-          snn.quantile <- c(1-snn.quantile,snn.quantile)
-        }
-        snn.quantile <- sort(snn.quantile,decreasing=FALSE)
-        if(snn.quantile[1]<0 | snn.quantile[2]>1) {
-          stop("snn.quantile must be one or two numbers in the [0,1] range")
+      if (!is.null(snn.quantile)) {
+        if (length(snn.quantile) == 1L && is.na(snn.quantile)) {
+          snn.quantile <- NULL
+        } else {
+          if (!is.numeric(snn.quantile) || !length(snn.quantile) %in% c(1L, 2L) ||
+              anyNA(snn.quantile) || any(!is.finite(snn.quantile)) ||
+              any(snn.quantile < 0 | snn.quantile > 1)) {
+            stop("snn.quantile must be one or two numbers in the [0,1] range")
+          }
+          if (length(snn.quantile) == 1L) snn.quantile <- c(1-snn.quantile, snn.quantile)
+          snn.quantile <- sort(snn.quantile)
         }
       }
 
@@ -282,18 +286,15 @@ Conos <- R6::R6Class("Conos", lock_objects=FALSE,
           m1@x <- rep(1,length(m1@x))
           m2@x <- rep(1,length(m2@x))
 
-          x <- ((m1 %*% m2) * mnn1) / pmax(outer(rowSums(m1),colSums(m2),FUN=pmin),1)
+          x <- sharedNeighborOverlap(m1, m2, mnn1)
 
-          # scale by Jaccard coefficient
+          # scale by neighborhood overlap
 
           if(min.snn.jaccard>0) {
             x@x[x@x<min.snn.jaccard] <- 0
           }
 
-          if(!is.null(snn.quantile) && !is.na(snn.quantile)) {
-            xq <- quantile(x@x,p=c(snn.quantile[1],snn.quantile[2]))
-            x@x <- pmax(0,pmin(1,(x@x-xq[1])/pmax(1,diff(xq))))
-          }
+          x@x <- rescaleSnnWeights(x@x, snn.quantile)
 
           x <- drop0(x)
           if (min.snn.weight>0) {
@@ -1006,7 +1007,7 @@ Conos <- R6::R6Class("Conos", lock_objects=FALSE,
     # a utility function to look up an embedding by name or accept an actual embedding data
     getEmbedding=function(embedding) {
       if (!is.null(embedding)) {
-        if (class(embedding) %in% c('matrix')) { # actuall embedding was passed
+        if (is.matrix(embedding)) { # actuall embedding was passed
           # check validity?
         } else if (inherits(embedding, 'character')) {  # look up embedding by name
           ## check if embedding.name exists in list

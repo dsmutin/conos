@@ -7,6 +7,8 @@
 
 # conos
 
+Development notes for the `dsmutin/conos` fork: [installation and reproducible experiments](benchmarks/README.md), [algorithm guide](benchmarks/ALGORITHMS.md), and [pilot results](benchmarks/REPORT.md). The upstream package and GPL-3 license are retained.
+
 - [Introduction](#conos-clustering-on-network-of-samples)
 - [Basics of using conos](#basics-of-using-conos)
 - [Tutorials](#tutorials)

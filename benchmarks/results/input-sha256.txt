@@ -1,0 +1,2 @@
+119864872f12ac8b2446be31094e384aa910a02c402786ebd535b11d001ed5a9  download-cache/conosPanel_1.0.0.tar.gz
+e5aacff587f4fb15b7bb4bb7a549de184f2a359f63194de98be7a48966a850d1  inst/extdata/cellannot.txt

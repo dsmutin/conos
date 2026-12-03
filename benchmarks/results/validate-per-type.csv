@@ -1,0 +1,79 @@
+"stage","arm","seed","cell_type","f1"
+"validate","baseline",44,"B cells",0.99581589958159
+"validate","baseline",44,"DC",0.727272727272727
+"validate","baseline",44,"dying cells",0.818181818181818
+"validate","baseline",44,"erythroid",0.976744186046512
+"validate","baseline",44,"HSC",0.871794871794872
+"validate","baseline",44,"monocytes",0.96969696969697
+"validate","baseline",44,"monomyelocytes",0.892307692307692
+"validate","baseline",44,"NK",0.878048780487805
+"validate","baseline",44,"pDC",0.8
+"validate","baseline",44,"plasma cells",1
+"validate","baseline",44,"progenitors",0.993006993006993
+"validate","baseline",44,"T CD4-CD8-",0.963893249607535
+"validate","baseline",44,"T cyto",0.880952380952381
+"validate","local_weight_1",44,"B cells",0.987341772151899
+"validate","local_weight_1",44,"DC",0.909090909090909
+"validate","local_weight_1",44,"dying cells",0.74468085106383
+"validate","local_weight_1",44,"erythroid",0.976744186046512
+"validate","local_weight_1",44,"HSC",0.894736842105263
+"validate","local_weight_1",44,"monocytes",0.958762886597938
+"validate","local_weight_1",44,"monomyelocytes",0.882352941176471
+"validate","local_weight_1",44,"NK",0.868421052631579
+"validate","local_weight_1",44,"pDC",0.888888888888889
+"validate","local_weight_1",44,"plasma cells",1
+"validate","local_weight_1",44,"progenitors",0.993103448275862
+"validate","local_weight_1",44,"T CD4-CD8-",0.961783439490446
+"validate","local_weight_1",44,"T cyto",0.911111111111111
+"validate","baseline",55,"B cells",0.995850622406639
+"validate","baseline",55,"DC",0.727272727272727
+"validate","baseline",55,"dying cells",0.746987951807229
+"validate","baseline",55,"erythroid",0.976744186046512
+"validate","baseline",55,"HSC",0.871794871794872
+"validate","baseline",55,"monocytes",0.96039603960396
+"validate","baseline",55,"monomyelocytes",0.852459016393443
+"validate","baseline",55,"NK",0.864197530864197
+"validate","baseline",55,"pDC",0.888888888888889
+"validate","baseline",55,"plasma cells",1
+"validate","baseline",55,"progenitors",0.993006993006993
+"validate","baseline",55,"T CD4-CD8-",0.966613672496025
+"validate","baseline",55,"T cyto",0.917127071823204
+"validate","local_weight_1",55,"B cells",0.991666666666667
+"validate","local_weight_1",55,"DC",0.909090909090909
+"validate","local_weight_1",55,"dying cells",0.650602409638554
+"validate","local_weight_1",55,"erythroid",0.976744186046512
+"validate","local_weight_1",55,"HSC",0.864864864864865
+"validate","local_weight_1",55,"monocytes",0.96
+"validate","local_weight_1",55,"monomyelocytes",0.870967741935484
+"validate","local_weight_1",55,"NK",0.837837837837838
+"validate","local_weight_1",55,"pDC",0.888888888888889
+"validate","local_weight_1",55,"plasma cells",1
+"validate","local_weight_1",55,"progenitors",0.993103448275862
+"validate","local_weight_1",55,"T CD4-CD8-",0.956661316211878
+"validate","local_weight_1",55,"T cyto",0.877551020408163
+"validate","baseline",66,"B cells",0.971428571428571
+"validate","baseline",66,"DC",0.833333333333333
+"validate","baseline",66,"dying cells",0.649350649350649
+"validate","baseline",66,"erythroid",0.988505747126437
+"validate","baseline",66,"HSC",0.914285714285714
+"validate","baseline",66,"monocytes",0.950980392156863
+"validate","baseline",66,"monomyelocytes",0.847457627118644
+"validate","baseline",66,"NK",0.846153846153846
+"validate","baseline",66,"pDC",0.888888888888889
+"validate","baseline",66,"plasma cells",1
+"validate","baseline",66,"progenitors",0.964539007092199
+"validate","baseline",66,"T CD4-CD8-",0.953560371517028
+"validate","baseline",66,"T cyto",0.867052023121387
+"validate","local_weight_1",66,"B cells",0.979253112033195
+"validate","local_weight_1",66,"DC",0.666666666666667
+"validate","local_weight_1",66,"dying cells",0.666666666666667
+"validate","local_weight_1",66,"erythroid",0.98876404494382
+"validate","local_weight_1",66,"HSC",0.888888888888889
+"validate","local_weight_1",66,"monocytes",0.955223880597015
+"validate","local_weight_1",66,"monomyelocytes",0.8125
+"validate","local_weight_1",66,"NK",0.816901408450704
+"validate","local_weight_1",66,"pDC",0.888888888888889
+"validate","local_weight_1",66,"plasma cells",1
+"validate","local_weight_1",66,"progenitors",0.978723404255319
+"validate","local_weight_1",66,"T CD4-CD8-",0.958990536277603
+"validate","local_weight_1",66,"T cyto",0.905263157894737

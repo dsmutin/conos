@@ -1,0 +1,20 @@
+name: conos-dev
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12
+  - matplotlib
+  - r-base=4.4
+  - r-biocmanager
+  - r-devtools
+  - r-testthat
+  - compilers
+  - make
+  - cmake
+  - pkg-config
+  - libxml2
+  - openssl
+  - libcurl
+  - glpk
+  - gmp

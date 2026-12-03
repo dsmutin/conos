@@ -1,3 +1,12 @@
+## [Unreleased]
+
+### Fixed
+- Read Seurat v5 split assay layers on a local copy and preserve named metadata clusters.
+- Accept two-element SNN quantile settings on current R and matrix embeddings in plotGraph().
+- Map SNN quantile weights to the documented [0, 1] range, including constant and empty cases.
+- Avoid the dense all-pairs denominator in SNN overlap weighting without changing overlap coefficients.
+- Test community membership rather than the internal length of igraph result objects.
+
 ## Upcoming
 
 ## [1.5.4] - 2026-25-April
