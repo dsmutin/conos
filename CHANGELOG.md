@@ -1,6 +1,7 @@
 ## [Unreleased]
 
 ### Added
+- Compare continuous finite-width branching diffusion with Markov and matched-supervision controls; report fate, future-expression and RNA ablation quality.
 - Add a prepared-data RNA velocity validation and Markov fate MVP with clone-held-out evaluation, negative controls, and a documented failed time calibration.
 
 ### Fixed

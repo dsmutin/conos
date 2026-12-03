@@ -1,0 +1,12 @@
+{
+  "seed": 20261204,
+  "wall_seconds": 69.76376409793738,
+  "test_clones": 103,
+  "outer_training_clones": 154,
+  "inner_training_clones": 115,
+  "validation_clones": 39,
+  "min_covariance_eigenvalue": 0.11534887330024587,
+  "max_covariance_equation_error": 2.220446049250313e-16,
+  "transductive_velocity_checkpoint": true,
+  "supervision": "training times and pure-clone fate cohorts"
+}

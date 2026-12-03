@@ -1,5 +1,8 @@
 # RNA velocity validation and Markov MVP
 
+For the subsequent continuous, finite-width branching diffusion and its quality
+comparison, read [FLOW_REPORT.md](FLOW_REPORT.md).
+
 Read [REPORT.md](REPORT.md) for the findings and [PLAN.md](PLAN.md) for the
 pre-result design. All analyses use prepared matrices; no FASTQ/BAM processing.
 

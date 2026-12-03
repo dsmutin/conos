@@ -1,0 +1,9 @@
+{
+  "test": "Known Gaussian mean/covariance propagation, two identical components",
+  "particles": 12000,
+  "dt_days": 0.03125,
+  "max_mean_error": 0.012803337186800157,
+  "max_covariance_error": 0.014810499546697834,
+  "tolerance": 0.08,
+  "passed": true
+}

@@ -1,0 +1,28 @@
+{
+  "isotropic": {
+    "dim": 8,
+    "isotropic": true,
+    "kappa": 0.2,
+    "alpha": 0.0
+  },
+  "finite_width": {
+    "dim": 8,
+    "isotropic": false,
+    "kappa": 0.2,
+    "alpha": 0.0
+  },
+  "finite_width_rna": {
+    "dim": 8,
+    "isotropic": false,
+    "kappa": 0.2,
+    "alpha": 0.5
+  },
+  "gaussian_day2": {
+    "dim": 8,
+    "c": 0.0
+  },
+  "logistic_day2": {
+    "dim": 8,
+    "c": 0.1
+  }
+}
