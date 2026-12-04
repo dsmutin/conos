@@ -1,6 +1,7 @@
 ## [Unreleased]
 
 ### Added
+- Evaluate regulatory programs, pseudobulk tensor/ridge forecasts, empirical state panels and differential velocity on frozen clone splits; add separate English mathematical reports for RNA velocity and Conos.
 - Compare continuous finite-width branching diffusion with Markov and matched-supervision controls; report fate, future-expression and RNA ablation quality.
 - Add a prepared-data RNA velocity validation and Markov fate MVP with clone-held-out evaluation, negative controls, and a documented failed time calibration.
 

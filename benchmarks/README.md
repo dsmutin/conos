@@ -35,3 +35,5 @@ See [HYPOTHESES.md](HYPOTHESES.md) for all five experiments, endpoints, and the 
 A targeted local filename search over the workspace and home directory found no usable existing Conos/PBMC/pancreas dataset before cloning. The repository itself includes `small_panel.preprocessed` (59 retained cells) for smoke tests. The article's [data index](https://pklab.med.harvard.edu/peterk/conos/scripts/datasets/) lists 1k/3k HCA panels; our attempt to retrieve the 1k file returned an HTML anti-bot page with status 200, so it was rejected. The actual pilot uses the successfully loaded `conosPanel` matrices.
 
 The [article methods](https://www.nature.com/articles/s41592-019-0466-z) additionally discuss tumor collections (including lung accessions E-MTAB-6149/E-MTAB-6653), pancreas collections and atlas applications. Those larger datasets are not downloaded or evaluated in this pilot.
+
+The complete English mathematical syntheses are [Conos](reports/conos.md) and [RNA velocity](reports/rna-velocity.md). See [report rendering](reports/README.md) for offline HTML.

@@ -1,0 +1,12 @@
+{
+  "seed": 20261204,
+  "wall_seconds": 92.273417540011,
+  "source_clones": {
+    "inner_train": 113,
+    "validation": 39,
+    "test": 103,
+    "outer": 152
+  },
+  "test_reused": true,
+  "compartment_test": "NOT_ELIGIBLE"
+}

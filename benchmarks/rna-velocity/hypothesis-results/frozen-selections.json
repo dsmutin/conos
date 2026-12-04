@@ -1,0 +1,24 @@
+{
+  "program_spliced": {
+    "c": 0.1
+  },
+  "program_spliced_unspliced": {
+    "c": 10
+  },
+  "tensor_completion": {
+    "rank": 2,
+    "time_rank": 3,
+    "ridge": 0.1
+  },
+  "conditional_ridge": {
+    "ridge": 10
+  },
+  "panel_expression": {
+    "h_multiplier": 0.5,
+    "lam": 0
+  },
+  "panel_rna": {
+    "h_multiplier": 0.5,
+    "lam": 8
+  }
+}
