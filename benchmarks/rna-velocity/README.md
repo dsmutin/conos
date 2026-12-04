@@ -78,3 +78,24 @@ The four new concepts take about 92 seconds with four CPU threads.
 The positive new result is a simpler conditional-ridge future-state forecast;
 adding RNA constraints does not improve the tested models. No significant
 state-adjusted differential-velocity gene is established in the held-out clones.
+
+## Segmented differential velocity and bootstrap-derived subgraphs
+
+The approved segment extension is specified in [SEGMENT_PLAN.md](SEGMENT_PLAN.md).
+The separate MetaFX-inspired hypothesis is [SUBGRAPH_PLAN.md](SUBGRAPH_PLAN.md).
+Run after the existing flow/follow-up analyses, from the repository root:
+
+```sh
+export OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=4
+python benchmarks/rna-velocity/segmented_velocity.py --cache "$RNA_CACHE" --out benchmarks/rna-velocity/segment-results
+python benchmarks/rna-velocity/bootstrap_subgraphs.py --cache "$RNA_CACHE" --out benchmarks/rna-velocity/subgraph-results
+python benchmarks/rna-velocity/normalized_flux_check.py --cache "$RNA_CACHE" --out benchmarks/rna-velocity/subgraph-results
+python benchmarks/rna-velocity/check_subgraph_topology.py --cache "$RNA_CACHE" --out benchmarks/rna-velocity/subgraph-results
+python benchmarks/rna-velocity/inspect_segments.py
+```
+
+Use the previously recorded Python environment and set `RNA_CACHE` to its existing
+prepared-data directory. Two segments meet overlap gates. Forty gene–segment tests
+and 16 extracted modules provide no corrected held-out discovery. The secondary
+normalized-mass endpoint and topology robustness check are explicitly post-primary
+exploratory diagnostics; they cannot retroactively validate discovery.

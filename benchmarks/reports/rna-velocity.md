@@ -1,6 +1,6 @@
 # RNA velocity, gradual lineage separation, and predictive cell-state models
 
-Prepared 4 December 2026. A computational pilot on processed mouse LARRY data, with a literature review and four follow-up hypotheses. All numerical results below were actually computed unless explicitly marked as a proposal or external result.
+Prepared 4 December 2026. A computational pilot on processed mouse LARRY data, with a literature review and five follow-up hypotheses. All numerical results below were actually computed unless explicitly marked as a proposal or external result.
 
 ## Executive summary
 
@@ -8,7 +8,7 @@ A small predictive model is feasible without processing sequencing reads. The st
 
 The new pseudobulk result is positive but supports a modest model: conditional regression, rather than a low-rank tensor, improves the future-state forecast. Across both future days its energy error is **7.3% lower** than the static conditional-Gaussian reference and **12.4% lower** than the continuous flow. These are exploratory, paired comparisons on 103 previously used test clones, not independent replication.
 
-RNA velocity has not supplied additional predictive value in this dataset. It fails the matched-clone direction control, worsens Markov-chain probabilities, and does not improve the flow or allowed-state panel. Adding unspliced regulatory-program features also worsens probability error. State-adjusted differential velocity yields no held-out discovery at BH q < 0.05 among 20 training-selected genes. These findings reject particular implementations on these prepared subsets; they do not establish that RNA velocity is generally uninformative.
+RNA velocity has not supplied additional predictive value in this dataset. It fails the matched-clone direction control, worsens Markov-chain probabilities, and does not improve the flow or allowed-state panel. Adding unspliced regulatory-program features also worsens probability error. State-adjusted differential velocity yields no held-out discovery among 20 initial genes, 40 segment–gene tests, or 16 bootstrap-derived graph modules. Late-lineage comparisons lack sufficient expression-state overlap for conditional inference. These findings reject particular implementations on these prepared subsets; they do not establish that RNA velocity is generally uninformative.
 
 ## 1. What is measured, and what the original paper already validated
 
@@ -170,7 +170,7 @@ All distributional and centroid scores use eight standardized training PCs, not 
 
 The initial flow forecast beats keeping expression fixed but loses to a static mixture of the same training Gaussian tubes, conditioned on source branch affinity. Thus it improved fate probabilities without improving the eight-PC future-state distribution. This failure motivated the new pseudobulk and panel experiments below.
 
-## 6. Four follow-up hypotheses and their mathematical implementations
+## 6. Five follow-up hypotheses and their mathematical implementations
 
 The [pre-result plan](../rna-velocity/HYPOTHESIS_PLAN.md) specifies the feature sets, search grids and endpoints. All families, including negative outcomes, are retained.
 
@@ -268,6 +268,61 @@ Controls include an intercept, eight expression PCs, log spliced/unspliced depth
 
 **Fourteen of twenty effect signs agree; none has BH q < 0.05** (minimum q = 0.220). Zeb2, for example, changes sign. Angpt1, Fut8 and Ankrd10 have nominal associations but do not survive the stated correction. There is no replicated differential-velocity discovery to report. Coarse-stratum exchangeability, linear adjustment, transductive smoothing and lack of donor replicates further limit inference; these q values should not be read as confirmatory biological evidence.
 
+### Segmenting the differential-velocity test exposes an overlap problem
+
+The approved extension separates measured culture days and four expression neighborhoods. Expression segments are KMeans clusters fitted on training eight-PC states with equal-clone weights; test cells are assigned to those fixed centers. Velocity and covariates are averaged per clone within each segment. Gene selection remains training-only. We require at least 15 training and eight test clones per fate, sufficient residual degrees of freedom, and at least 50% of test clones with training-fitted propensity between 0.1 and 0.9. The propensity predicts fate cohort from current expression and nuisance covariates; its overlap is a diagnostic of whether a conditional comparison has empirical support.
+
+| Segment | Test clones, mono / neutrophil | State-overlap fraction | Status |
+|---|---:|---:|---|
+| Day 2, undifferentiated | 50 / 53 | 0.796 | ELIGIBLE |
+| Day 4 | 50 / 53 | 0.359 | INSUFFICIENT_OVERLAP |
+| Day 6 | 50 / 53 | 0.010 | INSUFFICIENT_OVERLAP |
+| Expression 0 | 43 / 4 | NA | INSUFFICIENT_DATA |
+| Expression 1 | 13 / 51 | 0.313 | INSUFFICIENT_OVERLAP |
+| Expression 2 | 47 / 37 | 0.714 | ELIGIBLE |
+| Expression 3 | 42 / 36 | 0.064 | INSUFFICIENT_OVERLAP |
+
+At late days the two selected lineages already occupy different expression states. A regression coefficient contrasting their velocities at the same state would therefore depend heavily on extrapolation. This is not evidence that late differential kinetics are absent; the proposed conditional contrast is inadequately identified in these observations.
+
+Two eligible segments provide 40 frozen gene–segment tests, using studentized adjusted effects and the same whole-clone permutation across segments. Neither global BH nor permutation max-|t| yields a discovery. The smallest nominal p is 0.015 for Dtl in expression segment 2; BH q is 0.300 and max-|t| p is 0.542. Trps1 and Rbl1 are also nominal candidates, not corrected findings. The [segment plan](../rna-velocity/SEGMENT_PLAN.md), [coverage/overlap table](../rna-velocity/segment-results/segment-eligibility.csv), and [gene–segment results](../rna-velocity/segment-results/differential-results.csv) preserve all tested and excluded segments.
+
+### H5. Bootstrap-derived graph modules test collective velocity activity
+
+The separate user-requested hypothesis borrows the idea of group-relevant connected graph features from [MetaFX](https://github.com/ctlab/metafx), which extracts interpretable metagenomic features from de Bruijn-graph components. Here vertices are genes, edges are training coexpression relationships, and the signal is a normalized RNA-velocity derivative. This is a new small adaptation, not MetaFX itself and not a biological interaction graph. [Ivanov et al., 2026](https://doi.org/10.1093/bioinformatics/btag018)
+
+Within each eligible segment, construct a training-only graph over the 441 fitted velocity genes. An edge requires positive spliced-expression correlation at least 0.30 and membership in either endpoint's five nearest positive-correlation neighbors. Normalize velocity by its training state/depth/starting-population nuisance fit and residual standard deviation:
+
+\[
+r_{cg}=\frac{\bar v_{cg}-C_c\hat\theta_g}{\hat\sigma_g},
+\qquad
+A_{cM}=\frac{s_M}{|M|}\sum_{g\in M}r_{cg},
+\]
+
+where the training sign \(s_M\in\{-1,1\}\) orients the module. Three hundred stratified training-clone bootstraps refit the adjusted cohort contrast. Genes need at least 90% bootstrap sign agreement and an 80% percentile coefficient interval excluding zero. Within each sign, connected components of 3–60 qualifying genes become candidates. These thresholds express training stability, not multiple-testing-controlled discovery. No test result changes module membership.
+
+The extraction yields **nine day-2 modules and seven expression-segment-2 modules**, with three to seven genes each. All 16 are frozen and tested on held-out clones. None passes BH or max-|t| correction. The nominal signed-activity candidate Trp53/Stil/Srpk2 in expression segment 2 has effect 0.308 training-SD units, permutation p = 0.0415, BH q = 0.208 and max-|t| p = 0.428 across the primary 16 modules. It is not a validated differential program. Some pointwise bootstrap intervals exclude zero, but they do not supply a multiplicity-adjusted discovery.
+
+The graph was fixed during the initial activity bootstraps, so those bootstraps do not establish topology stability. A separate post-selection robustness diagnostic resamples training clones, reconstructs the correlation graph and measures whether each frozen module remains connected. Connectivity recovery ranges from **0% to 54.7%**, and no module reaches an 80% recovery criterion. Even the largest seven-gene component has zero complete-connectivity recovery in these bootstraps. The initial extraction therefore yields modules of sign-stable genes on one fitted graph, not topologically stable subgraphs. Frequencies are descriptive and were not used to filter modules after test inspection. [Topology-bootstrap results](../rna-velocity/subgraph-results/topology-bootstrap.csv)
+
+#### An explicit normalized velocity-mass diagnostic
+
+Signed derivatives are not nonnegative abundance counts. To address the proposed abundance interpretation, we also compute a module's share of direction-oriented positive residual velocity:
+
+\[
+F_{cM}=\frac{\sum_{g\in M}\max(0,s_Mr_{cg})}
+{\sum_{g\in G}\max(0,s_Mr_{cg})}.
+\]
+
+This fraction lies in [0,1] and normalizes total velocity activity across the 441 genes. It is compositional kinetic-model activity, not molecule number, cell abundance, or physical flux. The training nuisance transformation is applied consistently to test inputs before computing the fraction. Signed scores are also re-adjusted within test clones when estimating their conditional association.
+
+This secondary diagnostic was added **after inspecting the primary signed-module results**; its timing is recorded in the [hypothesis plan](../rna-velocity/SUBGRAPH_PLAN.md). It is explicitly exploratory. Module membership, graph thresholds and eligible segments stay frozen. Both endpoints are reported under one 32-test BH/max-|t| family. **No discovery survives**; the minimum joint BH q is **0.297**. The smallest nominal p, 0.010 for the Pik3r5/Fbxl5/Cyp4v3 module's mass share, has an effect opposite to its training orientation. Dlk1/C77080/Vamp5 has a positive held-out mass-share contrast of 0.00482 (0.482 percentage points), nominal p = 0.024, but also fails the joint correction. These are candidates for an independent dataset, not positive confirmations.
+
+An expression-only module-score control is exported for the primary test. This compares the same genes' state abundance with their velocity activity; it is not a test of literal cell-count differential abundance. A cell-state neighborhood-abundance analysis would be a different hypothesis and would require adequate independent sample replication.
+
+![Segment coverage, held-out module effects and a training-derived connected subgraph](../rna-velocity/subgraph-results/segment-subgraph-comparison.png)
+
+The useful methodological result is that connected feature extraction from one training graph is feasible, but neither robust subgraph topology nor corrected held-out differential velocity is established. The [frozen modules](../rna-velocity/subgraph-results/frozen-modules.json), [primary held-out effects](../rna-velocity/subgraph-results/heldout-module-results.csv), and [joint normalized effects](../rna-velocity/subgraph-results/joint-normalized-results.csv) expose both successes of extraction and failures of confirmation. Coarse-stratum exchangeability, linear adjustment, pure-fate selection and shared smoothing remain limitations of every p-value here.
+
 ## 7. Comparing prediction targets prevents a misleading winner
 
 | Forecast | Fate Brier ↓ | Fate AUROC ↑ | Day-4 energy ↓ | Day-6 energy ↓ | Day-6 centroid MSE ↓ |
@@ -299,7 +354,7 @@ Brier is \(n^{-1}\sum_c(p_c-y_c)^2\). It measures probability error jointly infl
 
 ## 9. Reproduction and evidence
 
-The new run took **92.3 seconds wall time** with four CPU threads. Earlier core MVP and flow runs took approximately 80 and 69.8 seconds respectively; downloads, installation and review are separate. No large raw sequencing workflow or GPU training was used.
+The original four-concept follow-up run took **92.3 seconds wall time** with four CPU threads. Segment tests and subgraph/topology diagnostics are additional small-matrix runs; their wall times were not separately instrumented. Earlier core MVP and flow runs took approximately 80 and 69.8 seconds respectively; downloads, installation and review are separate. No large raw sequencing workflow or GPU training was used.
 
 From the repository root, with the existing processed-data cache:
 

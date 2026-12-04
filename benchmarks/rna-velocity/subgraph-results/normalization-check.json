@@ -1,0 +1,8 @@
+{
+  "modules": 16,
+  "tests": 32,
+  "bh_discoveries": 0,
+  "max_t_discoveries": 0,
+  "min_q": 0.2969943599628757,
+  "secondary_endpoint_post_primary": true
+}

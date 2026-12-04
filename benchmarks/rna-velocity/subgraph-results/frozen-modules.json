@@ -1,0 +1,190 @@
+[
+  {
+    "module": "day_2_module_0",
+    "segment": "day_2",
+    "sign": -1,
+    "genes": [
+      "Rgl1",
+      "Myb",
+      "Ms4a3",
+      "Plcb2",
+      "Atp8b4",
+      "Lyn",
+      "Cyp11a1"
+    ],
+    "size": 7
+  },
+  {
+    "module": "day_2_module_1",
+    "segment": "day_2",
+    "sign": -1,
+    "genes": [
+      "Lrp1",
+      "Rassf4",
+      "Clec7a"
+    ],
+    "size": 3
+  },
+  {
+    "module": "day_2_module_2",
+    "segment": "day_2",
+    "sign": -1,
+    "genes": [
+      "Trp53",
+      "Stil",
+      "Srpk2"
+    ],
+    "size": 3
+  },
+  {
+    "module": "day_2_module_3",
+    "segment": "day_2",
+    "sign": 1,
+    "genes": [
+      "Aff3",
+      "Ikzf2",
+      "Lgmn",
+      "Nedd9",
+      "Cpne8",
+      "1600014C10Rik"
+    ],
+    "size": 6
+  },
+  {
+    "module": "day_2_module_4",
+    "segment": "day_2",
+    "sign": 1,
+    "genes": [
+      "Raph1",
+      "Rbl1",
+      "Rasgrp4"
+    ],
+    "size": 3
+  },
+  {
+    "module": "day_2_module_5",
+    "segment": "day_2",
+    "sign": 1,
+    "genes": [
+      "Tmtc2",
+      "Ptgs1",
+      "Neil3",
+      "Pfkfb4"
+    ],
+    "size": 4
+  },
+  {
+    "module": "day_2_module_6",
+    "segment": "day_2",
+    "sign": 1,
+    "genes": [
+      "Pik3r5",
+      "Fbxl5",
+      "Cyp4v3"
+    ],
+    "size": 3
+  },
+  {
+    "module": "day_2_module_7",
+    "segment": "day_2",
+    "sign": 1,
+    "genes": [
+      "Dlk1",
+      "C77080",
+      "Vamp5"
+    ],
+    "size": 3
+  },
+  {
+    "module": "day_2_module_8",
+    "segment": "day_2",
+    "sign": 1,
+    "genes": [
+      "Zeb2",
+      "Tmcc1",
+      "Tnip3"
+    ],
+    "size": 3
+  },
+  {
+    "module": "expression_2_module_0",
+    "segment": "expression_2",
+    "sign": -1,
+    "genes": [
+      "Trp53",
+      "Stil",
+      "Srpk2"
+    ],
+    "size": 3
+  },
+  {
+    "module": "expression_2_module_1",
+    "segment": "expression_2",
+    "sign": -1,
+    "genes": [
+      "Fyb",
+      "Ak4",
+      "E2f8",
+      "Sorl1"
+    ],
+    "size": 4
+  },
+  {
+    "module": "expression_2_module_2",
+    "segment": "expression_2",
+    "sign": -1,
+    "genes": [
+      "Gcnt1",
+      "Lyn",
+      "Pion",
+      "Clec4a1",
+      "Clec4d"
+    ],
+    "size": 5
+  },
+  {
+    "module": "expression_2_module_3",
+    "segment": "expression_2",
+    "sign": -1,
+    "genes": [
+      "Frmd4b",
+      "Creb5",
+      "Mgll"
+    ],
+    "size": 3
+  },
+  {
+    "module": "expression_2_module_4",
+    "segment": "expression_2",
+    "sign": 1,
+    "genes": [
+      "Micu1",
+      "Nedd9",
+      "Itga1",
+      "Chi3l3"
+    ],
+    "size": 4
+  },
+  {
+    "module": "expression_2_module_5",
+    "segment": "expression_2",
+    "sign": 1,
+    "genes": [
+      "Tns3",
+      "Dram2",
+      "Cul5"
+    ],
+    "size": 3
+  },
+  {
+    "module": "expression_2_module_6",
+    "segment": "expression_2",
+    "sign": 1,
+    "genes": [
+      "Rasgrp2",
+      "Camk2d",
+      "Rasgrp4"
+    ],
+    "size": 3
+  }
+]

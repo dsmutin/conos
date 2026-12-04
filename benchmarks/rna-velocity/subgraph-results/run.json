@@ -1,0 +1,9 @@
+{
+  "seed": 20261204,
+  "training_bootstraps": 300,
+  "test_bootstraps": 2000,
+  "test_permutations": 2000,
+  "modules": 16,
+  "bh_discoveries": 0,
+  "max_t_discoveries": 0
+}

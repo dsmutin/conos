@@ -1,11 +1,14 @@
 # English scientific reports
 
 - [Conos](conos.md): modern-R installation, graph mathematics, the five-hypothesis pilot and contemporary integration alternatives.
-- [RNA velocity](rna-velocity.md): kinetic validation, Markov absorption, finite-width stochastic flows and four follow-up concepts, including negative controls and uncertainty.
+- [RNA velocity](rna-velocity.md): kinetic validation, Markov absorption, finite-width stochastic flows and five follow-up concepts, including negative controls and uncertainty.
 
 These are local report manuscripts, not a claim that the unavailable `create-report`
-skill ran. A separate CTLab `/new-report` publication workflow requires confirmation
-of its outline and was not executed as part of this local edition. No new subagents
+skill ran. The CTLab `/new-report` outline and publication were approved on 4 December 2026.
+`publish_bundle.py` assembles gated bundles using that skill’s template, palette,
+manifest and trace. The skill’s validator, local inliner, publisher and thumbnail
+refresh complete publication. External literature references are retained in a
+local references download; scientific figures and MathML need no external runtime. No new subagents
 were used. The existing numerical evidence is linked from the manuscripts.
 
 Render self-contained offline HTML with embedded scientific figures and native
@@ -24,3 +27,13 @@ figures/animations are embedded. This host's output directory is
 The analysis sources, frozen selections, per-clone outcomes and small scientific
 figures are tracked in the repository. Large matrices and particle ensembles are
 kept in the external analysis cache.
+
+Published with `/new-report`, group `other`, manifest `groups: []` (admin
+`dsmutin` only):
+
+- https://ctlab.itmo.ru/~dsmutin/reports/other/conos-modern-r-20261204/
+- https://ctlab.itmo.ru/~dsmutin/reports/other/rna-velocity-models-20261204/
+
+Both bundles passed the skill validator, inline-asset conversion and desktop/mobile
+render checks. PDFs and evidence downloads are part of each bundle. Catalog
+previews were refreshed. Anonymous requests redirect to the reports login gate.

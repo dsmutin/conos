@@ -1,0 +1,17 @@
+module,segment,genes,bootstrap_connected_fraction,bootstraps,post_selection_diagnostic
+day_2_module_0,day_2,7,0.0,300,True
+day_2_module_1,day_2,3,0.17,300,True
+day_2_module_2,day_2,3,0.5,300,True
+day_2_module_3,day_2,6,0.4766666666666667,300,True
+day_2_module_4,day_2,3,0.19666666666666666,300,True
+day_2_module_5,day_2,4,0.4266666666666667,300,True
+day_2_module_6,day_2,3,0.19666666666666666,300,True
+day_2_module_7,day_2,3,0.5333333333333333,300,True
+day_2_module_8,day_2,3,0.3466666666666667,300,True
+expression_2_module_0,expression_2,3,0.48333333333333334,300,True
+expression_2_module_1,expression_2,4,0.5466666666666666,300,True
+expression_2_module_2,expression_2,5,0.08,300,True
+expression_2_module_3,expression_2,3,0.42,300,True
+expression_2_module_4,expression_2,4,0.3566666666666667,300,True
+expression_2_module_5,expression_2,3,0.2,300,True
+expression_2_module_6,expression_2,3,0.3466666666666667,300,True

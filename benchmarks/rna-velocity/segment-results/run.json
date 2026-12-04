@@ -1,0 +1,10 @@
+{
+  "seed": 20261204,
+  "test_clones": 103,
+  "segments": 7,
+  "eligible_segments": 2,
+  "tested_gene_segments": 40,
+  "bh_discoveries": 0,
+  "max_t_discoveries": 0,
+  "permutations": 2000
+}
