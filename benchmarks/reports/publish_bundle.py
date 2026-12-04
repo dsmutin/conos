@@ -57,7 +57,7 @@ def assemble(name,out,slug):
         if value.startswith('#'):return m.group(0)
         if value.startswith(('https:','http:')):
             if value not in refs:refs.append(value)
-            return f'href="downloads/references.html#source-{refs.index(value)+1}"'
+            return f'href="references.html#source-{refs.index(value)+1}"'
         path=(ROOT/value).resolve();assert path.is_file(),path
         short=hashlib.sha256(value.encode()).hexdigest()[:6]+'-'+path.name
         shutil.copyfile(path,downloads/short);files.append('downloads/'+short)
@@ -78,7 +78,7 @@ def assemble(name,out,slug):
         body+=f'<section id="section-{sid}">{content}</section>'
         sections.append(dict(id=sid,title=re.sub('<[^>]+>','',heading),skill='new-report'))
     conclusion=('Retain finite-width geometry for fate probabilities and conditional pseudobulk regression for future expression. Segment and subgraph evidence must pass independent held-out checks; RNA velocity remains an unproven additional constraint in this prepared cohort.' if name=='rna-velocity' else 'Retain the tested compatibility fixes and equivalent sparse SNN kernel. Preserve default integration settings until an independently annotated multi-donor experiment demonstrates a meaningful biological-quality improvement.')
-    body+=f'<section id="conclusion"><h2>Conclusions</h2><p>{conclusion}</p><p><a href="downloads/{name}.pdf">Download the report as PDF</a> · <a href="downloads/full-methods.md">Full methods and reproducible commands</a> · <a href="downloads/references.html">Literature references</a></p></section>'
+    body+=f'<section id="conclusion"><h2>Conclusions</h2><p>{conclusion}</p><p><a href="downloads/{name}.pdf">Download the report as PDF</a> · <a href="downloads/full-methods.md">Full methods and reproducible commands</a> · <a href="references.html">Literature references</a></p></section>'
     toc += '<a href="#conclusion">Conclusions</a>'
     sections.append(dict(id='conclusion',title='Conclusions',skill='new-report'))
     page=(TEMPLATE/'report.html').read_text().replace('lang="ru"','lang="en"').replace('Заголовок отчёта',html.escape(title)).replace('Краткое описание. Без путей, Job ID и служебных имён файлов.','Research report · 4 December 2026 · exploratory prepared-data experiments').replace('/~dsmutin/reports/projects/Genomed','/~dsmutin/reports/').replace('aria-label="Оглавление"','aria-label="Contents"')
@@ -88,6 +88,7 @@ def assemble(name,out,slug):
     (out/'report.css').write_text((TEMPLATE/'report.css').read_text()+EXTRA)
     shutil.copyfile(TEMPLATE/'report.js',out/'report.js')
     references='<!doctype html><html lang="en"><meta charset="utf-8"><title>Literature references</title><body><h1>Literature references</h1>'+''.join(f'<p id="source-{i}">[{i}] <a href="{html.escape(url)}">{html.escape(url)}</a></p>' for i,url in enumerate(refs,1))+'</body></html>'
+    (out/'references.html').write_text(references)
     (downloads/'references.html').write_text(references);files+=['downloads/references.html',f'downloads/{name}.pdf']
     (out/'palette.json').write_text(json.dumps(dict(name='Botanical Rose',primary='#67B88B',secondary='#D785A6',accent='#D8B85A'),indent=2))
     manifest=dict(title=title,entrypoint='index.html',groups=[],language='en',created_by='dsmutin',downloads=sorted(set(files)))

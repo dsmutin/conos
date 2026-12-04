@@ -37,3 +37,17 @@ Published with `/new-report`, group `other`, manifest `groups: []` (admin
 Both bundles passed the skill validator, inline-asset conversion and desktop/mobile
 render checks. PDFs and evidence downloads are part of each bundle. Catalog
 previews were refreshed. Anonymous requests redirect to the reports login gate.
+
+The final PDF export uses the public report base URL for all evidence links and
+the reports application's CTLab corner mark. It was checked with pypdf: 26/44
+web links for Conos/RNA respectively, zero local-file links. A rendered references
+page is separate from the optional references download.
+
+A read-only local HTTP reproduction of the application's sandbox policy found
+that PDF downloads are blocked without `allow-downloads`; both succeed with that
+flag. No live application/security-policy change was made during this check.
+The proposed manifest-download-aware patch is outside the Conos package and
+requires separate user authorization before changing/restarting the reports app.
+Direct PDF URLs can be opened from chat independently of the report document's
+sandbox. The final authenticated in-app tab could not be inspected with the
+available tools; local server-decoration/CSP tests are distinguished from that.
